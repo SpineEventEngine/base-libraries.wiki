@@ -104,7 +104,7 @@ var spine_options_pb = require('../../spine/options_pb.js');
 ```
 
 So, in this case, you need to generate the options file by itself.
-But, the plugin makes possible to adjust import paths
+But, the plugin makes possible to adjust import paths.
 
 #### Default adjustment of imports
 
@@ -156,4 +156,4 @@ A package pattern consists of a Protobuf package name (`company.server`) and the
 optional part `.*` to include nested packages in the adjustment process.
 
 So, using the `modules` property you describe resolvable modules (e.g. NPM artifacts)
-and the Protobuf packages they provide. Then, the plugin adjust imports using this knowledge.
+and the Protobuf packages they provide. Then, the plugin adjusts imports using this knowledge.
