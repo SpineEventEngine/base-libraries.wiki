@@ -126,7 +126,7 @@ protoJs {
 }
 ```
 
-### Custom adjustment of imports
+#### Custom adjustment of imports
 
 You can configure the same adjustment for custom modules:
 
