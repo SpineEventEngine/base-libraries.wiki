@@ -118,42 +118,33 @@ var spine_options_pb = require('spine-web/proto/spine/options_pb.js');
 
 The [spine-web](https://www.npmjs.com/package/spine-web) is an artifact published to NPM, so your project needs to have it as a dependency.
 
-This behavior can be disabled:
-
-```gradle
-protoJs {
-    resolveSpineModules = false
-}
-```
-
 #### Custom adjustment of imports
 
-You can configure the same adjustment for custom modules:
+You can also specify the custom modules and directories they provide. So, the plugin will replace relative imports by imports of module files.
+
+An example:
 
 ```gradle
 protoJs {
-    modules = [
-
-        // Declare that `client` module provides Protobufs from packages
-        // (not including nested packages).
-        'client': ['company.client.base', `company.client.api`],
-
-        // Declare that `client` module provides Protobufs from packages
-        // (including nested packages).
-        'server': ['company.server.*'],
-
-        // You can specify the specific folder with Protobufs:
-        'common/proto': ['company']
-    ]
+      modules = [
+           // The module provides `company/client` directory (not including subdirectories).
+           // So, an import path like {@code ../company/client/file.js}
+           // becomes {@code client/company/client/file.js}.
+           'client' : ['company/client'],
+     
+           // The module provides `company/server` directory (including subdirectories).
+           // So, an import path like {@code ../company/server/nested/file.js}
+           // becomes {@code server/company/server/nested/file.js}.
+           'server' : ['company.server.*'],
+     
+           // The module provides 'proto/company` directory.
+           // So, an import pah like {@code ../company/file.js}
+           // becomes {@code common-types/proto/company/file.js}.
+           'common-types' : ['proto/company']
+     ]
 }
 ```
 
-The `modules` property is a map, where the key is a name to replace a relative path by.
-So, for the configuration an import path `../../company/ids_pb.js` will be replaced by `common/proto/company/ids_pb.js`. In this case, `common` is the name of NPM artifact, `proto` is a folder with Protobufs.
-
-A key of `modules` is a list of Protobuf package patterns provided by an artifact.
-A package pattern consists of a Protobuf package name (`company.server`) and the
-optional part `.*` to include nested packages in the adjustment process.
-
-So, using the `modules` property you describe resolvable modules (e.g. NPM artifacts)
-and the Protobuf packages they provide. Then, the plugin adjusts imports using this knowledge.
+In the configuration above, the `modules` property is a map.
+A key is a name of an NPM module and a value is a set of patterns describing
+directories provided by the module. The patterns are used to match and resolve imports.
